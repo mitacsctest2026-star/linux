@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Linux and Bash: Slip-wise Code Only</title>
+<meta name="claude:search" content="Code-only Linux and Bash practical answers, one block per slip from 1 to 25. Each block can be copied with one button and pasted straight into a terminal. Looks like a dark code cheat sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#000;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:#000;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.4rem 0 .2rem;padding-bottom:10px;border-bottom:3px solid #000}
+h2{font-size:1.15rem;margin:20px 0 6px;padding:0 0 4px;border-bottom:2px solid #000;display:inline-block}
+h3{font-size:.95rem;margin:16px 0 6px;padding-left:10px;border-left:4px solid #000}
+ul{padding-left:20px;margin:6px 0 10px}
+p.note{font-size:.85rem;color:#333}
+#nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#nav button{min-width:42px;padding:8px 12px;font-size:14px;font-weight:500;background:#fff;color:#000;border:1px solid #000;border-radius:6px;cursor:pointer}
+#nav button:hover{border-width:2px;padding:7px 11px}
+#nav button.on{font-weight:800;border:3px solid #000;padding:6px 10px;text-decoration:underline}
+.w{position:relative;border:2px solid #000;border-radius:8px;overflow:hidden;background:#fff}
+pre{background:#fff;color:#000;padding:46px 12px 12px;margin:0;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.bar{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.bar button{background:#fff;color:#000;border:1px solid #000;border-radius:5px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer}
+.bar button:hover{border-width:2px;padding:3px 11px}
+</style></head><body><main>
+<h1>Linux and Bash: Code Only (Slip 1 to 25)</h1>
+<p>Tap your slip number: you get only that slip's questions and code. Run Setup once first.</p>
+<div id="nav"></div><div id="out"></div>
+
+<script type="text/plain" data-t="Slip 0: Setup (run once)">
+mkdir -p ~/lab && cd ~/lab
+</script>
+
+<script type="text/plain" data-t="Slip 1" data-q="Q1. Navigate the Linux file system: pwd, ls -l, cd (absolute and relative), mkdir, rmdir [10]~~Q2. Display hidden files in your home directory [10]~~Q3. Explain Linux file system hierarchy [10]">
+# Q1
+pwd
+ls -l
+mkdir demo
+cd demo
+pwd
+cd /home/$USER
+cd ~/lab/demo
+cd ..
+mkdir -p a/b
+rmdir a/b a
+rmdir demo
+# Q2
+ls -a ~
+ls -la ~
+# Q3
+ls /
+</script>
+
+<script type="text/plain" data-t="Slip 2" data-q="Q1. Create and execute a Bash script that prints Hello, World! [10]~~Q2. Make the script executable and explain permissions [10]~~Q3. Define and explain variables with example [10]">
+# Q1
+cat > hello.sh <<'EOF'
+#!/bin/bash
+echo "Hello, World!"
+EOF
+bash hello.sh
+# Q2
+ls -l hello.sh
+chmod +x hello.sh
+ls -l hello.sh
+./hello.sh
+# Q3
+cat > var.sh <<'EOF'
+#!/bin/bash
+name="Amit"
+age=20
+echo "Name: $name, Age: $age"
+EOF
+bash var.sh
+</script>
+
+<script type="text/plain" data-t="Slip 3" data-q="Q1. Script to take user input (name) and display Hello name! [10]~~Q2. Declare variable course=Cybersecurity and print it [10]~~Q3. Define and explain variables with example [10]">
+# Q1
+cat > greet.sh <<'EOF'
+#!/bin/bash
+read -p "Enter your name: " name
+echo "Hello $name!"
+EOF
+bash greet.sh
+# Q2
+cat > course.sh <<'EOF'
+#!/bin/bash
+course="Cybersecurity"
+echo $course
+EOF
+bash course.sh
+# Q3
+bash var.sh
+</script>
+
+<script type="text/plain" data-t="Slip 4" data-q="Q1. Script to compare two numbers entered by the user [15]~~Q2. Print greater/less/equal [15]">
+cat > compare.sh <<'EOF'
+#!/bin/bash
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+if [ $a -gt $b ]; then
+  echo "$a is greater"
+elif [ $a -lt $b ]; then
+  echo "$a is less"
+else
+  echo "Both are equal"
+fi
+EOF
+bash compare.sh
+</script>
+
+<script type="text/plain" data-t="Slip 5" data-q="Q1. Script to print numbers 1 to 15 using a for loop [15]~~Q2. Script to calculate sum of two numbers [15]">
+# Q1
+cat > loop.sh <<'EOF'
+#!/bin/bash
+for i in {1..15}
+do
+  echo $i
+done
+EOF
+bash loop.sh
+# Q2
+cat > sum2.sh <<'EOF'
+#!/bin/bash
+read -p "First: " a
+read -p "Second: " b
+echo "Sum = $((a+b))"
+EOF
+bash sum2.sh
+</script>
+
+<script type="text/plain" data-t="Slip 6" data-q="Q1. Script with function add() taking 2 arguments and printing their sum [15]~~Q2. Another function greet() that prints a welcome message [15]">
+cat > func.sh <<'EOF'
+#!/bin/bash
+add() {
+  echo "Sum = $(($1 + $2))"
+}
+greet() {
+  echo "Welcome to Linux Practical!"
+}
+add 10 20
+greet
+EOF
+bash func.sh
+</script>
+
+<script type="text/plain" data-t="Slip 7" data-q="Q1. Redirect output of ls into files.txt using greater-than; append using double greater-than [15]~~Q2. Use a pipe to display only .txt files in current directory (ls then grep txt) [15]">
+# Q1
+ls > files.txt
+cat files.txt
+ls -l >> files.txt
+cat files.txt
+# Q2
+touch a.txt b.txt c.log
+ls | grep txt
+</script>
+
+<script type="text/plain" data-t="Slip 8" data-q="Q1. Use grep to search for the word error in file log.txt [15]~~Q2. Use sed to replace hello with hi in a file [15]">
+# Q1
+printf "error found\nall ok\nerror again\n" > log.txt
+grep "error" log.txt
+# Q2
+echo "hello world" > f.txt
+sed 's/hello/hi/' f.txt
+sed -i 's/hello/hi/' f.txt
+cat f.txt
+</script>
+
+<script type="text/plain" data-t="Slip 9" data-q="Q1. Script to backup all .txt files into folder backup/ [15]~~Q2. Script to batch rename files from .txt to .bak [15]">
+touch a.txt b.txt
+# Q1
+cat > backup.sh <<'EOF'
+#!/bin/bash
+mkdir -p backup
+cp *.txt backup/
+echo "Backup done"
+ls backup
+EOF
+bash backup.sh
+# Q2
+cat > rename.sh <<'EOF'
+#!/bin/bash
+for f in *.txt
+do
+  mv "$f" "${f%.txt}.bak"
+done
+ls
+EOF
+bash rename.sh
+</script>
+
+<script type="text/plain" data-t="Slip 10" data-q="Q1. Create script cleanup.sh that deletes all .log files [15]~~Q2. Schedule it with cron to run daily [15]">
+touch x.log y.log
+# Q1
+cat > cleanup.sh <<'EOF'
+#!/bin/bash
+rm -f *.log
+echo "Logs deleted"
+EOF
+chmod +x cleanup.sh
+./cleanup.sh
+# Q2
+(crontab -l 2>/dev/null; echo "0 2 * * * $PWD/cleanup.sh") | crontab -
+crontab -l
+</script>
+
+<script type="text/plain" data-t="Slip 11" data-q="Q1. Script with intentional error (missing fi). Debug it using set -x [15]~~Q2. Fix the error and make script run properly [15]">
+# Q1 (broken: missing fi)
+cat > err.sh <<'EOF'
+#!/bin/bash
+n=5
+if [ $n -gt 3 ]; then
+  echo "big"
+EOF
+bash -x err.sh
+# Q2 (fixed)
+cat > err.sh <<'EOF'
+#!/bin/bash
+set -x
+n=5
+if [ $n -gt 3 ]; then
+  echo "big"
+fi
+EOF
+bash err.sh
+</script>
+
+<script type="text/plain" data-t="Slip 12" data-q="Q1. Script that calculates sum of numbers given as command line arguments [15]~~Q2. Show how to access $1, $2, $# and $@ in a script [15]">
+# Q1
+cat > sum.sh <<'EOF'
+#!/bin/bash
+sum=0
+for n in "$@"
+do
+  sum=$((sum+n))
+done
+echo "Sum = $sum"
+EOF
+bash sum.sh 10 20 30
+# Q2
+cat > args.sh <<'EOF'
+#!/bin/bash
+echo "First: $1"
+echo "Second: $2"
+echo "Count: $#"
+echo "All: $@"
+EOF
+bash args.sh apple banana cherry
+</script>
+
+<script type="text/plain" data-t="Slip 13" data-q="Q1. Script that checks whether a file exists or not [15]~~Q2. Modify the script to check if it is a directory [15]">
+# Q1
+cat > check.sh <<'EOF'
+#!/bin/bash
+read -p "Enter file name: " f
+if [ -e "$f" ]; then
+  echo "Exists"
+else
+  echo "Does not exist"
+fi
+EOF
+bash check.sh
+# Q2
+cat > check2.sh <<'EOF'
+#!/bin/bash
+read -p "Enter name: " f
+if [ -d "$f" ]; then
+  echo "It is a directory"
+elif [ -f "$f" ]; then
+  echo "It is a file"
+else
+  echo "Not found"
+fi
+EOF
+bash check2.sh
+</script>
+
+<script type="text/plain" data-t="Slip 14" data-q="Q1. Script that counts number of lines, words and characters in a file [15]~~Q2. Demonstrate wc -l, wc -w and wc -c [15]">
+printf "one two\nthree four five\nsix\n" > file.txt
+# Q1
+cat > count.sh <<'EOF'
+#!/bin/bash
+read -p "File name: " f
+echo "Lines: $(wc -l < $f)"
+echo "Words: $(wc -w < $f)"
+echo "Chars: $(wc -c < $f)"
+EOF
+bash count.sh
+# Q2
+wc -l file.txt
+wc -w file.txt
+wc -c file.txt
+</script>
+
+<script type="text/plain" data-t="Slip 15" data-q="Q1. Script that asks age and classifies as Minor, Adult or Senior [15]~~Q2. Use logical operators AND (double ampersand) and OR (double pipe) in conditions [15]">
+# Q1
+cat > age.sh <<'EOF'
+#!/bin/bash
+read -p "Enter age: " age
+if [ $age -lt 18 ]; then
+  echo "Minor"
+elif [ $age -lt 60 ]; then
+  echo "Adult"
+else
+  echo "Senior"
+fi
+EOF
+bash age.sh
+# Q2
+cat > logic.sh <<'EOF'
+#!/bin/bash
+read -p "Enter age: " age
+if [ $age -ge 18 ] && [ $age -lt 60 ]; then
+  echo "Adult (AND)"
+fi
+if [ $age -lt 18 ] || [ $age -ge 60 ]; then
+  echo "Minor or Senior (OR)"
+fi
+EOF
+bash logic.sh
+</script>
+
+<script type="text/plain" data-t="Slip 16" data-q="Q1. Create file students.txt with 10 student names [10]~~Q2. Use greater-than and double greater-than to add names to the file [10]~~Q3. Use input redirection with sort to sort the file contents [10]">
+# Q1
+printf "Amit\nNeha\nRahul\nSneha\nKaran\nPooja\nVijay\nAnita\nRohan\nMeera\n" > students.txt
+cat students.txt
+# Q2
+echo "Sagar" >> students.txt
+echo "Tina" >> students.txt
+cat students.txt
+# Q3
+sort < students.txt
+sort < students.txt > sorted.txt
+cat sorted.txt
+</script>
+
+<script type="text/plain" data-t="Slip 17" data-q="Q1. Script that prints multiplication table of a given number using for loop [15]~~Q2. Save the output into file table.txt [15]">
+cat > table.sh <<'EOF'
+#!/bin/bash
+read -p "Enter number: " n
+for i in {1..10}
+do
+  echo "$n x $i = $((n*i))"
+done
+EOF
+bash table.sh
+# Q2
+echo 5 | bash table.sh > table.txt
+cat table.txt
+</script>
+
+<script type="text/plain" data-t="Slip 18" data-q="Q1. Script to accept a filename and display number of lines containing error [15]~~Q2. Use grep -c error for verification [15]">
+printf "error one\nok\nerror two\n" > log.txt
+# Q1
+cat > errcount.sh <<'EOF'
+#!/bin/bash
+read -p "File name: " f
+echo "Lines with error: $(grep -c "error" "$f")"
+EOF
+bash errcount.sh
+# Q2
+grep -c "error" log.txt
+</script>
+
+<script type="text/plain" data-t="Slip 19" data-q="Q1. Script that copies all .sh files into scripts/ directory [15]~~Q2. Use mv and wildcards to move them back [15]">
+touch s1.sh s2.sh
+# Q1
+cat > copysh.sh <<'EOF'
+#!/bin/bash
+mkdir -p scripts
+cp *.sh scripts/
+ls scripts
+EOF
+bash copysh.sh
+# Q2
+rm s1.sh s2.sh
+mv scripts/*.sh .
+ls
+</script>
+
+<script type="text/plain" data-t="Slip 20" data-q="Q1. Define a function that checks current memory usage [15]~~Q2. Create a function that displays current CPU load [15]">
+cat > sysfunc.sh <<'EOF'
+#!/bin/bash
+mem_usage() {
+  echo "--- Memory ---"
+  free -h
+}
+cpu_load() {
+  echo "--- CPU Load ---"
+  uptime
+}
+mem_usage
+cpu_load
+EOF
+bash sysfunc.sh
+</script>
+
+<script type="text/plain" data-t="Slip 21" data-q="Q1. Script to check disk usage using df -h [15]~~Q2. Send output into disk_report.txt [15]">
+# Q1
+cat > disk.sh <<'EOF'
+#!/bin/bash
+echo "Disk usage:"
+df -h
+EOF
+bash disk.sh
+# Q2
+bash disk.sh > disk_report.txt
+cat disk_report.txt
+</script>
+
+<script type="text/plain" data-t="Slip 22" data-q="Q1. Script to display system information (hostname, kernel version, uptime) [15]~~Q2. Use uname -a and uptime [15]">
+# Q1
+cat > sysinfo.sh <<'EOF'
+#!/bin/bash
+echo "Hostname: $(hostname)"
+echo "Kernel: $(uname -r)"
+echo "Uptime: $(uptime -p)"
+EOF
+bash sysinfo.sh
+# Q2
+uname -a
+uptime
+</script>
+
+<script type="text/plain" data-t="Slip 23" data-q="Q1. Create file emails.txt with some email addresses and other text [10]~~Q2. Use grep with regex to find all email addresses [10]~~Q3. Use sed to replace all .com with .org [10]">
+# Q1
+printf "Contact: amit@gmail.com\nHello there\nWrite to neha@yahoo.com today\nNo email here\n" > emails.txt
+cat emails.txt
+# Q2
+grep -E "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+" emails.txt
+# Q3
+sed 's/\.com/.org/g' emails.txt
+sed -i 's/\.com/.org/g' emails.txt
+cat emails.txt
+</script>
+
+<script type="text/plain" data-t="Slip 24" data-q="Q1. Create a script with at least three intentional errors [10]~~Q2. Use set -x and set -e to debug and stop on errors [10]~~Q3. Fix all errors [10]">
+# Q1 (3+ intentional errors)
+cat > bad.sh <<'EOF'
+#!/bin/bash
+name = "Amit"
+if [ "$name" == "Amit" ]
+  echo "Hi"
+lss /tmp
+EOF
+# Q2
+bash -x bad.sh
+# Q3 (fixed)
+cat > good.sh <<'EOF'
+#!/bin/bash
+set -x
+set -e
+name="Amit"
+if [ "$name" == "Amit" ]; then
+  echo "Hi"
+fi
+ls /tmp
+EOF
+bash good.sh
+</script>
+
+<script type="text/plain" data-t="Slip 25" data-q="Q1. Script that creates 20 .log files using for loop in user's home directory [15]~~Q2. Renames all .log files in a folder by adding today's date as a suffix [15]">
+# Q1
+cat > mklogs.sh <<'EOF'
+#!/bin/bash
+cd ~
+for i in {1..20}
+do
+  touch file$i.log
+done
+ls *.log
+EOF
+bash mklogs.sh
+# Q2
+cat > datelogs.sh <<'EOF'
+#!/bin/bash
+d=$(date +%Y-%m-%d)
+for f in ~/*.log
+do
+  mv "$f" "${f%.log}_$d.log"
+done
+ls ~/*.log
+EOF
+bash datelogs.sh
+</script>
+
+<script>
+var out=document.getElementById('out'),nav=document.getElementById('nav');
+function dl(name,code){
+  if(code.indexOf('#!')!==0)code='#!/bin/bash\n'+code;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([code+'\n'],{type:'text/plain'}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function mk(t,f){var b=document.createElement('button');b.textContent=t;b.onclick=f;return b}
+function block(title,code,fname){
+  var d=document.createElement('div');
+  var h=document.createElement('h3');h.textContent=title;
+  var w=document.createElement('div');w.className='w';
+  var p=document.createElement('pre');p.textContent=code;
+  var bar=document.createElement('div');bar.className='bar';
+  var c=mk('Copy',function(){
+    var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1500)};
+    var sel=function(){var r=document.createRange();r.selectNodeContents(p);var x=getSelection();x.removeAllRanges();x.addRange(r);done()};
+    try{navigator.clipboard.writeText(code).then(done,sel)}catch(e){sel()}
+  });
+  bar.appendChild(c);bar.appendChild(mk('Download',function(){dl(fname,code)}));
+  w.appendChild(p);w.appendChild(bar);d.appendChild(h);d.appendChild(w);return d;
+}
+document.querySelectorAll('script[type="text/plain"]').forEach(function(s){
+  var t=s.dataset.t,isSetup=t.indexOf(':')>0,n=(t.match(/\d+/)||['0'])[0];
+  var sec=document.createElement('section');sec.hidden=true;
+  var h=document.createElement('h2');h.textContent=isSetup?'Setup (run once)':t;sec.appendChild(h);
+  var qs=s.dataset.q?s.dataset.q.split('~~'):[];
+  var lines=s.textContent.trim().split('\n'),pre=[],parts=[],cur=null;
+  lines.forEach(function(l){if(/^# Q\d/.test(l)){cur=[l];parts.push(cur)}else if(cur)cur.push(l);else pre.push(l)});
+  if(isSetup||!parts.length){
+    sec.appendChild(block(isSetup?'Create the lab folder':qs.join('  +  '),lines.join('\n'),isSetup?'setup.sh':'slip'+n+'_all.sh'));
+  }else{
+    if(parts.length>1){var note=document.createElement('p');note.textContent='Run the questions in order: later ones reuse files made by earlier ones.';sec.appendChild(note)}
+    parts.forEach(function(pt,i){
+      var code=(pre.length?pre.join('\n')+'\n':'')+pt.join('\n');
+      sec.appendChild(block(qs[i]||('Q'+(i+1)),code,'slip'+n+'_q'+(i+1)+'.sh'));
+    });
+  }
+  var nb=document.createElement('button');
+  nb.textContent=isSetup?'Setup':n;
+  nb.onclick=function(){
+    document.querySelectorAll('#out section').forEach(function(x){x.hidden=true});
+    document.querySelectorAll('#nav button').forEach(function(x){x.classList.remove('on')});
+    sec.hidden=false;nb.classList.add('on');
+  };
+  nav.appendChild(nb);out.appendChild(sec);
+});
+var f=document.querySelectorAll('#nav button')[1];if(f)f.click();
+</script></main></body></html>
